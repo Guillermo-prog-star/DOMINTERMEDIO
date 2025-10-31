@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reloj Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            transition: background 1s ease;
+        }
+
+        body.morning {
+            background: linear-gradient(135deg, #FDB99B 0%, #FCF6B1 100%);
+        }
+
+        body.afternoon {
+            background: linear-gradient(135deg, #FA8BFF 0%, #2BD2FF 90%, #2BFF88 100%);
+        }
+
+        body.evening {
+            background: linear-gradient(135deg, #FF6B9D 0%, #C06C84 100%);
+        }
+
+        body.night {
+            background: linear-gradient(135deg, #2C3E50 0%, #000428 100%);
+        }
+
+        .clock-container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 60px 80px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .greeting {
+            font-size: 2em;
+            margin-bottom: 20px;
+            font-weight: 300;
+            opacity: 0.9;
+            transition: color 0.5s ease;
+        }
+
+        body.morning .greeting,
+        body.afternoon .greeting {
+            color: #333;
+        }
+
+        body.evening .greeting,
+        body.night .greeting {
+            color: white;
+        }
+
+        .time {
+            font-size: 6em;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transition: color 0.5s ease;
+            font-family: 'Courier New', monospace;
+        }
+
+        body.morning .time {
+            color: #FF6B6B;
+        }
+
+        body.afternoon .time {
+            color: #4ECDC4;
+        }
+
+        body.evening .time {
+            color: #FFE66D;
+        }
+
+        body.night .time {
+            color: #A8DADC;
+        }
+
+        .date {
+            font-size: 1.5em;
+            margin-top: 20px;
+            opacity: 0.8;
+            transition: color 0.5s ease;
+        }
+
+        body.morning .date,
+        body.afternoon .date {
+            color: #555;
+        }
+
+        body.evening .date,
+        body.night .date {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .period-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+            font-size: 1.3em;
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            transition: all 0.5s ease;
+        }
+
+        body.morning .period-indicator,
+        body.afternoon .period-indicator {
+            color: #333;
+        }
+
+        body.evening .period-indicator,
+        body.night .period-indicator {
+            color: white;
+        }
+
+        .icon {
+            font-size: 1.5em;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .seconds {
+            font-size: 0.5em;
+            opacity: 0.7;
+            display: inline-block;
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.7;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .info {
+            margin-top: 30px;
+            font-size: 1em;
+            opacity: 0.7;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: color 0.5s ease;
+        }
+
+        body.morning .info,
+        body.afternoon .info {
+            color: #666;
+        }
+
+        body.evening .info,
+        body.night .info {
+            color: rgba(255, 255, 255, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <div class="clock-container">
+        <div class="greeting" id="greeting"></div>
+        <div class="time" id="time"></div>
+        <div class="date" id="date"></div>
+        <div class="period-indicator">
+            <span class="icon" id="periodIcon"></span>
+            <span id="periodText"></span>
+        </div>
+        <div class="info">El color cambia según la hora del día</div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            
+            // Obtener componentes de tiempo
+            const hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            
+            // Formato 12 horas
+            const displayHours = hours % 12 || 12;
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            
+            // Actualizar tiempo
+            document.getElementById('time').innerHTML = 
+                `${String(displayHours).padStart(2, '0')}:${minutes}<span class="seconds">:${seconds}</span> ${ampm}`;
+            
+            // Actualizar fecha
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            document.getElementById('date').textContent = 
+                now.toLocaleDateString('es-ES', options);
+            
+            // Determinar período del día y actualizar tema
+            let period, greeting, icon, periodText;
+            
+            if (hours >= 6 && hours < 12) {
+                period = 'morning';
+                greeting = '¡Buenos días!';
+                icon = '🌅';
+                periodText = 'Mañana';
+            } else if (hours >= 12 && hours < 18) {
+                period = 'afternoon';
+                greeting = '¡Buenas tardes!';
+                icon = '☀️';
+                periodText = 'Tarde';
+            } else if (hours >= 18 && hours < 21) {
+                period = 'evening';
+                greeting = '¡Buenas tardes!';
+                icon = '🌆';
+                periodText = 'Atardecer';
+            } else {
+                period = 'night';
+                greeting = '¡Buenas noches!';
+                icon = '🌙';
+                periodText = 'Noche';
+            }
+            
+            // Actualizar clases del body
+            document.body.className = period;
+            
+            // Actualizar textos
+            document.getElementById('greeting').textContent = greeting;
+            document.getElementById('periodIcon').textContent = icon;
+            document.getElementById('periodText').textContent = periodText;
+        }
+
+        // Actualizar reloj cada segundo
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>

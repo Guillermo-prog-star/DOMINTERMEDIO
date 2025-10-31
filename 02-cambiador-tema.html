@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambiador de Tema</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+            transition: all 0.5s ease;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: #ecf0f1;
+        }
+
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px;
+            transition: all 0.5s ease;
+        }
+
+        body.dark-mode .container {
+            background: #1a252f;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #e91e63;
+            transition: color 0.5s ease;
+        }
+
+        body.dark-mode h1 {
+            color: #ff6b9d;
+        }
+
+        .description {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            color: #555;
+            transition: color 0.5s ease;
+        }
+
+        body.dark-mode .description {
+            color: #bdc3c7;
+        }
+
+        .theme-button {
+            padding: 15px 40px;
+            font-size: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .theme-button:active {
+            transform: translateY(-1px);
+        }
+
+        body.dark-mode .theme-button {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        body.dark-mode .theme-button:hover {
+            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.6);
+        }
+
+        .icon {
+            font-size: 24px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            transition: all 0.5s ease;
+        }
+
+        body.dark-mode .feature-card {
+            background: #2c3e50;
+        }
+
+        .feature-card h3 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 0.9em;
+            color: #666;
+            transition: color 0.5s ease;
+        }
+
+        body.dark-mode .feature-card p {
+            color: #95a5a6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌓 Cambiador de Tema</h1>
+        <p class="description">
+            Prueba nuestro elegante cambiador de tema con transiciones suaves.
+            El tema se guarda automáticamente en tu navegador.
+        </p>
+        
+        <button class="theme-button" onclick="toggleTheme()">
+            <span class="icon" id="themeIcon">🌙</span>
+            <span id="themeText">Modo Oscuro</span>
+        </button>
+
+        <div class="features">
+            <div class="feature-card">
+                <h3>⚡</h3>
+                <p>Cambio instantáneo</p>
+            </div>
+            <div class="feature-card">
+                <h3>💾</h3>
+                <p>Se guarda automáticamente</p>
+            </div>
+            <div class="feature-card">
+                <h3>🎨</h3>
+                <p>Diseño elegante</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Cargar tema guardado al iniciar
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            updateButtonText();
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            
+            // Guardar preferencia en localStorage
+            if (document.body.classList.contains('dark-mode')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+
+            updateButtonText();
+        }
+
+        function updateButtonText() {
+            const themeIcon = document.getElementById('themeIcon');
+            const themeText = document.getElementById('themeText');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Modo Claro';
+            } else {
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Modo Oscuro';
+            }
+        }
+    </script>
+</body>
+</html>

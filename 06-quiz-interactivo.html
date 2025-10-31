@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interactivo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #6B73FF 0%, #000DFF 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .quiz-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6B73FF 0%, #000DFF 100%);
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .quiz-header {
+            padding: 30px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .question-counter {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .question {
+            font-size: 1.5em;
+            color: #333;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .quiz-body {
+            padding: 30px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            padding: 20px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            border-color: #6B73FF;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: #6B73FF;
+            color: white;
+            border-color: #6B73FF;
+        }
+
+        .option.correct {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+            animation: correctPulse 0.5s ease;
+        }
+
+        .option.incorrect {
+            background: #dc3545;
+            color: white;
+            border-color: #dc3545;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-10px);
+            }
+            75% {
+                transform: translateX(10px);
+            }
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .next-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #6B73FF 0%, #000DFF 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: none;
+        }
+
+        .next-btn.show {
+            display: block;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(107, 115, 255, 0.4);
+        }
+
+        .results {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .results.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .results h2 {
+            font-size: 2.5em;
+            color: #6B73FF;
+            margin-bottom: 20px;
+        }
+
+        .score-display {
+            font-size: 4em;
+            font-weight: bold;
+            color: #333;
+            margin: 20px 0;
+        }
+
+        .score-message {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .restart-btn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #6B73FF 0%, #000DFF 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(107, 115, 255, 0.4);
+        }
+
+        .emoji {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div id="quizContent">
+            <div class="quiz-header">
+                <div class="question-counter" id="questionCounter"></div>
+                <div class="question" id="question"></div>
+            </div>
+
+            <div class="quiz-body">
+                <div class="options" id="options"></div>
+                <div class="feedback" id="feedback"></div>
+                <button class="next-btn" id="nextBtn" onclick="nextQuestion()">
+                    Siguiente Pregunta
+                </button>
+            </div>
+        </div>
+
+        <div class="results" id="results">
+            <div class="emoji" id="resultEmoji"></div>
+            <h2>¡Quiz Completado!</h2>
+            <div class="score-display" id="scoreDisplay"></div>
+            <div class="score-message" id="scoreMessage"></div>
+            <button class="restart-btn" onclick="restartQuiz()">Reintentar Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "¿Cuál es la capital de Francia?",
+                options: ["Londres", "Madrid", "París", "Roma"],
+                correct: 2
+            },
+            {
+                question: "¿Quién escribió 'Don Quijote de la Mancha'?",
+                options: ["Gabriel García Márquez", "Miguel de Cervantes", "Pablo Neruda", "Jorge Luis Borges"],
+                correct: 1
+            },
+            {
+                question: "¿Cuál es el planeta más grande del sistema solar?",
+                options: ["Marte", "Saturno", "Júpiter", "Neptuno"],
+                correct: 2
+            },
+            {
+                question: "¿En qué año llegó el hombre a la Luna?",
+                options: ["1965", "1969", "1972", "1975"],
+                correct: 1
+            },
+            {
+                question: "¿Cuál es el océano más grande del mundo?",
+                options: ["Atlántico", "Índico", "Ártico", "Pacífico"],
+                correct: 3
+            },
+            {
+                question: "¿Quién pintó 'La Mona Lisa'?",
+                options: ["Vincent van Gogh", "Leonardo da Vinci", "Pablo Picasso", "Claude Monet"],
+                correct: 1
+            },
+            {
+                question: "¿Cuántos continentes hay en el mundo?",
+                options: ["5", "6", "7", "8"],
+                correct: 2
+            },
+            {
+                question: "¿Cuál es el metal más abundante en la corteza terrestre?",
+                options: ["Hierro", "Cobre", "Aluminio", "Oro"],
+                correct: 2
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedAnswer = null;
+
+        // Inicializar quiz
+        showQuestion();
+
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            
+            // Actualizar contador y progreso
+            document.getElementById('questionCounter').textContent = 
+                `Pregunta ${currentQuestion + 1} de ${questions.length}`;
+            
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            // Mostrar pregunta
+            document.getElementById('question').textContent = question.question;
+            
+            // Mostrar opciones
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            // Ocultar feedback y botón
+            document.getElementById('feedback').classList.remove('show');
+            document.getElementById('nextBtn').classList.remove('show');
+        }
+
+        function selectAnswer(index) {
+            if (selectedAnswer !== null) return; // Ya se seleccionó una respuesta
+            
+            selectedAnswer = index;
+            const question = questions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            const feedback = document.getElementById('feedback');
+            
+            // Deshabilitar todas las opciones
+            options.forEach(opt => opt.classList.add('disabled'));
+            
+            // Marcar respuesta seleccionada
+            options[index].classList.add('selected');
+            
+            // Verificar respuesta
+            if (index === question.correct) {
+                score++;
+                options[index].classList.remove('selected');
+                options[index].classList.add('correct');
+                feedback.textContent = '¡Correcto! 🎉';
+                feedback.className = 'feedback correct show';
+            } else {
+                options[index].classList.remove('selected');
+                options[index].classList.add('incorrect');
+                options[question.correct].classList.add('correct');
+                feedback.textContent = `Incorrecto. La respuesta correcta es: ${question.options[question.correct]}`;
+                feedback.className = 'feedback incorrect show';
+            }
+            
+            // Mostrar botón siguiente
+            document.getElementById('nextBtn').classList.add('show');
+        }
+
+        function nextQuestion() {
+            selectedAnswer = null;
+            currentQuestion++;
+            
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quizContent').style.display = 'none';
+            const results = document.getElementById('results');
+            const percentage = (score / questions.length) * 100;
+            
+            // Determinar emoji y mensaje
+            let emoji, message;
+            if (percentage === 100) {
+                emoji = '🏆';
+                message = '¡Perfecto! ¡Eres un genio!';
+            } else if (percentage >= 80) {
+                emoji = '🌟';
+                message = '¡Excelente trabajo!';
+            } else if (percentage >= 60) {
+                emoji = '😊';
+                message = '¡Bien hecho!';
+            } else if (percentage >= 40) {
+                emoji = '🤔';
+                message = '¡Buen intento! Sigue practicando.';
+            } else {
+                emoji = '📚';
+                message = '¡No te rindas! La práctica hace al maestro.';
+            }
+            
+            document.getElementById('resultEmoji').textContent = emoji;
+            document.getElementById('scoreDisplay').textContent = `${score}/${questions.length}`;
+            document.getElementById('scoreMessage').textContent = message;
+            results.classList.add('show');
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            selectedAnswer = null;
+            
+            document.getElementById('quizContent').style.display = 'block';
+            document.getElementById('results').classList.remove('show');
+            
+            showQuestion();
+        }
+    </script>
+</body>
+</html>

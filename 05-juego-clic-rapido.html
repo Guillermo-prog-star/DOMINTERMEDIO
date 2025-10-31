@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Clic Rápido</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 20px;
+            gap: 20px;
+        }
+
+        .info-box {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            flex: 1;
+            text-align: center;
+        }
+
+        .label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .game-area {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .target {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.5);
+            transition: transform 0.1s ease;
+            animation: pulse 1s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+        }
+
+        .target:hover {
+            transform: scale(1.1);
+        }
+
+        .target:active {
+            transform: scale(0.9);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 5px 15px rgba(245, 87, 108, 0.5);
+            }
+            50% {
+                box-shadow: 0 5px 25px rgba(245, 87, 108, 0.8);
+            }
+        }
+
+        .start-screen,
+        .end-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .end-screen {
+            display: none;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .instructions {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .start-btn,
+        .restart-btn {
+            padding: 15px 40px;
+            font-size: 1.3em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .start-btn:hover,
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .final-score {
+            font-size: 4em;
+            color: #667eea;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .message {
+            font-size: 1.5em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .click-effect {
+            position: absolute;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5em;
+            pointer-events: none;
+            animation: floatUp 0.8s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+        }
+
+        .best-score {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="info-box">
+            <div class="label">PUNTUACIÓN</div>
+            <div class="value" id="score">0</div>
+        </div>
+        <div class="info-box">
+            <div class="label">TIEMPO</div>
+            <div class="value" id="timer">30</div>
+        </div>
+    </div>
+
+    <div class="game-area" id="gameArea">
+        <div class="start-screen" id="startScreen">
+            <h1>🎯 Clic Rápido</h1>
+            <p class="instructions">
+                ¡Haz clic en los círculos que aparecen!<br>
+                Tienes 30 segundos para conseguir la máxima puntuación.
+            </p>
+            <button class="start-btn" onclick="startGame()">Comenzar Juego</button>
+            <div class="best-score" id="bestScoreDisplay"></div>
+        </div>
+
+        <div class="end-screen" id="endScreen">
+            <h1>🏆 ¡Juego Terminado!</h1>
+            <p class="message" id="endMessage"></p>
+            <div class="final-score" id="finalScore">0</div>
+            <button class="restart-btn" onclick="restartGame()">Jugar de Nuevo</button>
+            <div class="best-score" id="bestScoreEnd"></div>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        let timeLeft = 30;
+        let gameInterval;
+        let targetInterval;
+        let isPlaying = false;
+        let bestScore = localStorage.getItem('bestScore') || 0;
+
+        // Mostrar mejor puntuación al inicio
+        updateBestScoreDisplay();
+
+        function startGame() {
+            score = 0;
+            timeLeft = 30;
+            isPlaying = true;
+            
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('endScreen').style.display = 'none';
+            document.getElementById('score').textContent = score;
+            document.getElementById('timer').textContent = timeLeft;
+            
+            // Crear primer objetivo
+            createTarget();
+            
+            // Crear nuevos objetivos periódicamente
+            targetInterval = setInterval(createTarget, 1500);
+            
+            // Iniciar countdown
+            gameInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        function createTarget() {
+            if (!isPlaying) return;
+            
+            const gameArea = document.getElementById('gameArea');
+            const target = document.createElement('div');
+            target.className = 'target';
+            target.textContent = '🎯';
+            
+            // Posición aleatoria
+            const maxX = gameArea.offsetWidth - 60;
+            const maxY = gameArea.offsetHeight - 60;
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            target.style.left = randomX + 'px';
+            target.style.top = randomY + 'px';
+            
+            // Click handler
+            target.onclick = function(e) {
+                e.stopPropagation();
+                score++;
+                document.getElementById('score').textContent = score;
+                
+                // Efecto visual
+                createClickEffect(e.clientX, e.clientY);
+                
+                // Remover objetivo
+                target.remove();
+                
+                // Crear nuevo objetivo inmediatamente
+                createTarget();
+            };
+            
+            gameArea.appendChild(target);
+            
+            // Remover después de 2 segundos si no se hace clic
+            setTimeout(() => {
+                if (target.parentNode) {
+                    target.remove();
+                }
+            }, 2000);
+        }
+
+        function createClickEffect(x, y) {
+            const effect = document.createElement('div');
+            effect.className = 'click-effect';
+            effect.textContent = '+1';
+            effect.style.left = x + 'px';
+            effect.style.top = y + 'px';
+            document.body.appendChild(effect);
+            
+            setTimeout(() => effect.remove(), 800);
+        }
+
+        function endGame() {
+            isPlaying = false;
+            clearInterval(gameInterval);
+            clearInterval(targetInterval);
+            
+            // Remover todos los objetivos
+            const targets = document.querySelectorAll('.target');
+            targets.forEach(target => target.remove());
+            
+            // Mostrar pantalla de fin
+            const endScreen = document.getElementById('endScreen');
+            const finalScore = document.getElementById('finalScore');
+            const endMessage = document.getElementById('endMessage');
+            
+            finalScore.textContent = score;
+            
+            // Mensaje según puntuación
+            if (score === 0) {
+                endMessage.textContent = '¡Inténtalo de nuevo!';
+            } else if (score < 10) {
+                endMessage.textContent = '¡Buen intento!';
+            } else if (score < 20) {
+                endMessage.textContent = '¡Muy bien!';
+            } else if (score < 30) {
+                endMessage.textContent = '¡Excelente!';
+            } else {
+                endMessage.textContent = '¡Increíble! ¡Eres un maestro!';
+            }
+            
+            // Actualizar mejor puntuación
+            if (score > bestScore) {
+                bestScore = score;
+                localStorage.setItem('bestScore', bestScore);
+                endMessage.textContent = '🎉 ¡NUEVO RÉCORD! 🎉';
+            }
+            
+            updateBestScoreDisplay();
+            endScreen.style.display = 'flex';
+        }
+
+        function restartGame() {
+            document.getElementById('endScreen').style.display = 'none';
+            document.getElementById('startScreen').style.display = 'flex';
+        }
+
+        function updateBestScoreDisplay() {
+            if (bestScore > 0) {
+                document.getElementById('bestScoreDisplay').textContent = 
+                    `Mejor puntuación: ${bestScore}`;
+                document.getElementById('bestScoreEnd').textContent = 
+                    `Mejor puntuación: ${bestScore}`;
+            }
+        }
+    </script>
+</body>
+</html>
