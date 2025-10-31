@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Índice de Ejercicios DOM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+
+        .exercises-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .exercise-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .exercise-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .exercise-title {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .exercise-icon {
+            font-size: 1.3em;
+        }
+
+        .exercise-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .feature-tag {
+            background: #f0f0f0;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            color: #555;
+        }
+
+        .open-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .open-button:hover {
+            transform: translateX(5px);
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+        }
+
+        .footer h3 {
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .footer p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Ejercicios Intermedios de DOM</h1>
+            <p class="subtitle">10 Proyectos Prácticos con HTML, CSS y JavaScript</p>
+        </header>
+
+        <div class="exercises-grid">
+            <a href="01-lista-tareas.html" class="exercise-card">
+                <div class="exercise-number">1</div>
+                <h2 class="exercise-title">
+                    <span class="exercise-icon">📝</span>
+                    Lista de Tareas
+                </h2>
+                <p class="exercise-description">
+                    Sistema completo de gestión de tareas con la capacidad de agregar, eliminar y persistir datos usando localStorage.
+                </p>
+                <div class="features">
+                    <span class="feature-tag">LocalStorage</span>
+                    <span class="feature-tag">CRUD</span>
+                    <span class="feature-tag">Animaciones</span>
+                </div>
+                <span class="open-button">
+                    Abrir Ejercicio →
+                </span>
+            </a>
+
+            <a href="02-cambiador-tema.html" class="exercise-card">
+                <div class="exercise-number">2</div>
+                <h2 class="exercise-title">
+                    <span class="exercise-icon">🌓</span>
+                    Cambiador de Tema
+                </h2>
+                <p class="exercise-description">
+                    Alterna entre modo claro y oscuro con transiciones suaves. Las preferencias se guardan automáticamente.
+                </p>
+                <div class="features">
+                    <span class="feature-tag">classList.toggle()</span>
+                    <span class="feature-tag">Persistencia</span>
+                    <span class="feature-tag">CSS Variables</span>
+                </div>
+                <span class="open-button">
+                    Abrir Ejercicio →
+                </span>
+            </a>
+
+            <a href="03-galeria-imagenes.html" class="exercise-card">
+                <div class="exercise-number">3</div>
+                <h2 class="exercise-title">
+                    <span class="exercise-icon">🖼️</span>
+                    Galería con Modal
+                </h2>
+                <p class="exercise-description">
+                    Galería de imágenes interactiva con vista ampliada en modal, navegación con flechas y controles de teclado.
+                </p>
+                <div class="features">
+                    <span class="feature-tag">Modal</span>
+                    <span class="feature-tag">Eventos</span>
+                    <span class="feature-tag">Navegación</span>
+                </div>
+                <span class="open-button">
+                    Abrir Ejercicio →
+                </span>
+            </a>
+
+            <a href="04-reloj-digital.html" class="exercise-card">
+                <div class="exercise-number">4</div>
+                <h2 class="exercise-title">
+                    <span class="exercise-icon">⏰</span>
+                    Reloj Digital
+                </h2>
+                <p class="exercise-description">
+                    Reloj en tiempo real que cambia de color según la hora del día (mañana, tarde, atardecer, noche).
+                </p>
+                <div class="features">
+                    <span class="feature-tag">Date API</span>
+                    <span class="feature-tag">setInterval</span>
+                    <span class="feature-tag">Temas Dinámicos</span>
+                </div>
+                <span class="open-button">
+                    Abrir Ejercicio →
+                </span>
+            </a>
+
+            <a href="05-juego-clic-rapido.html" class="exercise-card">
+                <div class="exercise-number">5</div>
+                <h2 class="exercise-title">
+                    <span class="exercise-icon">🎯</span>
+                    Juego de Clic Rápido
+                </h2>
+                <p class="exercise-description">
+                    Juego interactivo donde debes hacer clic en objetivos que se mueven aleatoriamente. Incluye sistema de puntuación y temporizador.
+                </p>
+                <div class="features">
+                    <span class="feature-tag">Posicionamiento</span>
+                    <span class="feature-tag">Random</span>
+                    <span class="feature-tag">Temporizador</span>
+                </div>
+                <span class="open-button">
+                    Abrir Ejercicio →
+                </span>
+            </a>
+
+            <a href="06-quiz-interactivo.html" class="exercise-card">
+                <div class="exercise-number">6</div>
+                <h2 class="exercise-title">
+                    <span class="exercise-icon">❓</span>
+                    Quiz Interactivo
+                </h2>
+                <p class="exercise-description">
+                    Sistema de preguntas y respuestas con feedback inmediato, barra de progreso y resultados finales con mensajes personalizados.
+                </p>
+                <div class="features">
+                    <span class="feature-tag">Arrays</span>
+                    <span class="feature-tag">Lógica</span>
+                    <span class="feature-tag">Progreso</span>
+                </div>
+                <span class="open-button">
+                    Abrir Ejercicio →
+                </span>
+            </a>
+
+            <a href="07-formulario-validacion.html" class="exercise-card">
+                <div class="exercise-number">7</div>
+                <h2 class="exercise-title">
+                    <span class="exercise-icon">✅</span>
+                    Formulario Validado
+                </h2>
+                <p class="exercise-description">
+                    Formulario con validación en tiempo real de nombre, email y contraseña. Incluye indicador de fuerza de contraseña.
+                </p>
+                <div class="features">
+                    <span class="feature-tag">Validación</span>
+                    <span class="feature-tag">RegEx</span>
+                    <span class="feature-tag">UX</span>
+                </div>
+                <span class="open-button">
+                    Abrir Ejercicio →
+                </span>
+            </a>
+
+            <a href="08-calculadora.html" class="exercise-card">
+                <div class="exercise-number">8</div>
+                <h2 class="exercise-title">
+                    <span class="exercise-icon">🔢</span>
+                    Calculadora
+                </h2>
+                <p class="exercise-description">
+                    Calculadora funcional con operaciones básicas, manejo de errores y soporte para teclado. Diseño inspirado en iOS.
+                </p>
+                <div class="features">
+                    <span class="feature-tag">Operaciones</span>
+                    <span class="feature-tag">Eventos</span>
+                    <span class="feature-tag">Teclado</span>
+                </div>
+                <span class="open-button">
+                    Abrir Ejercicio →
+                </span>
+            </a>
+
+            <a href="09-texto-magico.html" class="exercise-card">
+                <div class="exercise-number">9</div>
+                <h2 class="exercise-title">
+                    <span class="exercise-icon">✨</span>
+                    Texto Mágico
+                </h2>
+                <p class="exercise-description">
+                    Transforma el texto en tiempo real aplicando diferentes estilos a vocales, consonantes, números y caracteres especiales.
+                </p>
+                <div class="features">
+                    <span class="feature-tag">Strings</span>
+                    <span class="feature-tag">Animaciones</span>
+                    <span class="feature-tag">Tiempo Real</span>
+                </div>
+                <span class="open-button">
+                    Abrir Ejercicio →
+                </span>
+            </a>
+
+            <a href="10-menu-desplegable.html" class="exercise-card">
+                <div class="exercise-number">10</div>
+                <h2 class="exercise-title">
+                    <span class="exercise-icon">📱</span>
+                    Menú Desplegable
+                </h2>
+                <p class="exercise-description">
+                    Menú accordion con subopciones animadas. Solo un menú puede estar abierto a la vez, con transiciones CSS suaves.
+                </p>
+                <div class="features">
+                    <span class="feature-tag">Accordion</span>
+                    <span class="feature-tag">Transiciones</span>
+                    <span class="feature-tag">Estado</span>
+                </div>
+                <span class="open-button">
+                    Abrir Ejercicio →
+                </span>
+            </a>
+        </div>
+
+        <div class="footer">
+            <h3>🎓 Sobre estos ejercicios</h3>
+            <p>
+                Esta colección de 10 ejercicios está diseñada para practicar la manipulación del DOM con JavaScript.
+                Cada ejercicio incluye todas las funcionalidades solicitadas más extras para mejorar la experiencia.
+                Todos los archivos son completamente independientes y funcionan sin necesidad de instalación.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
